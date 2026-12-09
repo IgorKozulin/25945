@@ -1,0 +1,3 @@
+echo "Секретные данные" > data.txt
+chmod 600 data.txt
+ls -l data.txt
