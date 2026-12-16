@@ -1,0 +1,9 @@
+cat > myfile.txt << 'EOF'
+Line 1: short.
+Line 2: a bit longer but still fits.
+Line 3: This is a very long line that exceeds the typical 40-column width of the terminal to test wrapping and scrolling behavior in the line editor.
+
+Line 5: blank line above.
+    Line 6: starts with spaces.
+Line 7: end of file.
+EOF
