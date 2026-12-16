@@ -1,4 +1,5 @@
 #include "shell.h"
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,13 +13,31 @@ char *outfile;
 char *appfile;
 char bkgrnd;
 
+static void sigint_handler(int sig) {
+  ssize_t res;
+  (void)sig;
+  res = write(STDOUT_FILENO, "\a\n", 2);
+  (void)res;
+}
+
 int main(int argc, char *argv[]) {
   char line[1024];
   char prompt[50];
+  struct sigaction sa;
   int ncmds;
   int i;
 
   (void)argc;
+
+  memset(&sa, 0, sizeof(sa));
+  sa.sa_handler = sigint_handler;
+  sigemptyset(&sa.sa_mask);
+  sa.sa_flags = 0; /* без SA_RESTART, чтобы read() прерывался по Ctrl+C */
+  if (sigaction(SIGINT, &sa, NULL) == -1) {
+    perror("sigaction");
+    return 1;
+  }
+
   snprintf(prompt, sizeof(prompt), "[%s] ", argv[0]);
 
   while (promptline(prompt, line, sizeof(line)) > 0) {
@@ -48,5 +67,6 @@ int main(int argc, char *argv[]) {
 #endif
   }
 
+  write(STDOUT_FILENO, "\n", 1);
   return 0;
 }
