@@ -41,10 +41,10 @@
 #define MODE_LOWER 'L'
 
 struct client {
-  int fd;            /* -1 — слот свободен */
-  struct aiocb cb;   /* заявка на асинхронное чтение */
-  char byte;         /* буфер ровно на 1 байт */
-  int active;        /* 1 — заявка поставлена и ещё не забрана */
+  int fd;          /* -1 — слот свободен */
+  struct aiocb cb; /* заявка на асинхронное чтение */
+  char byte;       /* буфер ровно на 1 байт */
+  int active;      /* 1 — заявка поставлена и ещё не забрана */
   int id;
   char mode;         /* MODE_NONE, пока не пришёл первый байт */
   long long next_ms; /* раньше этого момента новую заявку не ставим */
@@ -233,10 +233,12 @@ static int handle_byte(struct client *c, unsigned char ch) {
       printf("[СЕРВЕР] Клиент %d: режим UPPER (верхний регистр)\n", c->id);
     } else if (ch == MODE_BEEP) {
       printf("[СЕРВЕР] Клиент %d: режим BEEP (сигнал на заглавные, "
-             "1 символ/сек)\n", c->id);
+             "1 символ/сек)\n",
+             c->id);
     } else if (ch == MODE_LOWER) {
       printf("[СЕРВЕР] Клиент %d: режим LOWER (нижний регистр, "
-             "1 символ/сек)\n", c->id);
+             "1 символ/сек)\n",
+             c->id);
     } else {
       printf("[СЕРВЕР] Клиент %d: неизвестный режим 0x%02X\n", c->id, ch);
       fflush(stdout);

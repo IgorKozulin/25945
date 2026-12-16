@@ -112,7 +112,8 @@ static int send_file(int sock_fd, int file_fd) {
   }
 
   printf("[CLIENT] Файл отправлен (%ld байт). Сервер обрабатывает его "
-         "по 1 символу в секунду.\n", total);
+         "по 1 символу в секунду.\n",
+         total);
   return 0;
 }
 

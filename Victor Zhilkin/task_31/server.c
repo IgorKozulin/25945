@@ -136,8 +136,8 @@ static void disconnect_client(struct client *c) {
   active_clients--;
 
   if (is_slow_mode(c->mode)) {
-    printf("[СЕРВЕР] Клиент %d отключился. Обработано символов: %ld",
-           c->id, c->chars);
+    printf("[СЕРВЕР] Клиент %d отключился. Обработано символов: %ld", c->id,
+           c->chars);
     if (c->mode == MODE_BEEP) {
       printf(", сигналов: %ld", c->beeps);
     }
@@ -205,13 +205,15 @@ static void handle_client(struct client *c) {
              c->id);
     } else if (mode == MODE_BEEP) {
       printf("[СЕРВЕР] Клиент %d: режим BEEP (сигнал на заглавные, "
-             "1 символ/сек)\n", c->id);
+             "1 символ/сек)\n",
+             c->id);
     } else if (mode == MODE_LOWER) {
       printf("[СЕРВЕР] Клиент %d: режим LOWER (нижний регистр, "
-             "1 символ/сек)\n", c->id);
+             "1 символ/сек)\n",
+             c->id);
     } else {
-      printf("[СЕРВЕР] Клиент %d: неизвестный режим 0x%02X, отключаю.\n",
-             c->id, mode);
+      printf("[СЕРВЕР] Клиент %d: неизвестный режим 0x%02X, отключаю.\n", c->id,
+             mode);
       fflush(stdout);
       disconnect_client(c);
       return;
@@ -348,7 +350,8 @@ int main(void) {
       break;
     }
     if (ready == 0) {
-      continue; /* таймаут: пора обработать очередной символ или проверить флаг */
+      continue; /* таймаут: пора обработать очередной символ или проверить флаг
+                 */
     }
 
     if (pfds[0].revents & POLLIN) {
